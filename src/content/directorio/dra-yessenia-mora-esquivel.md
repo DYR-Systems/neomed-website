@@ -23,18 +23,18 @@ about: >-
 
   Mi ejercicio profesional se caracteriza por la diversidad de poblaciones atendidas, la gestión de programas y proyectos de intervención, y el compromiso con la salud mental, la recuperación y el desarrollo integral de las personas.
 specialties:
-  - Acompañamiento terapéutico
   - Psicología Deportiva
-  - "Tratamiento y Rehabilitación en Adicciones "
+  - Acompañamiento terapéutico
   - Apoyo emocional para el adulto mayor
+  - "Tratamiento y Rehabilitación en Adicciones "
 procedures:
   - Terapia Grupal
   - Terapia de Pareja
   - Terapia de Familia
   - "Consulta Psicológica "
   - Intervención en crisis
-  - Atención psicológica para empresas
   - Acompañamiento Terapéutico
+  - Atención psicológica para empresas
 languages:
   - Español
   - Portugués
