@@ -8,9 +8,7 @@ enfoque: ""
 about: >-
   Licenciada en Fisioterapia y Rehabilitación por la Universidad de Ciencias
   Médicas (UCIMED), graduada en 2017. Cuenta con experiencia en atención
-  fisioterapéutica en el ámbito hospitalario, clínico y domiciliario, con
-  trayectoria en el Hospital CIMA – Fisioterapia París y otros centros de
-  atención.
+  fisioterapéutica en el ámbito hospitalario, clínico y domiciliario.
 
 
   Su experiencia abarca la rehabilitación de pacientes postoperatorios, atención hospitalaria, tratamiento de lesiones musculoesqueléticas y neurológicas, así como fisioterapia deportiva y terapia manual.
