@@ -2,7 +2,7 @@
 name: "Dra. Paola Fonseca León "
 role: Terapia Física
 code: "3317"
-image: /professionals/neomed-logo-2-thumb.webp
+image: /professionals/whatsapp-image-2026-11-27-at-15.04.37.jpeg
 imagePosition: ""
 enfoque: ""
 about: >-
