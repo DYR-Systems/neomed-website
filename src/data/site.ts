@@ -69,7 +69,7 @@ export const clinicSchema = {
   logo: `${SITE_URL}/neomed_logo.png`,
   image: `${SITE_URL}/og-image.jpg`,
   description:
-    'Clínica integral en Heredia, Costa Rica. Medicina general, nutrición, psicología, psiquiatría, terapia física, enfermería, control metabólico con InBody y laboratorio clínico.',
+    'Clínica integral en Heredia, Costa Rica. Medicina general, endocrinología, nutrición, psicología, psiquiatría, terapia física, enfermería, control metabólico con InBody y laboratorio clínico.',
   telephone: CLINIC.phone,
   email: CLINIC.email,
   priceRange: '₡₡',
@@ -87,7 +87,7 @@ export const clinicSchema = {
     name,
   })),
   sameAs: [CLINIC.instagram, CLINIC.facebook],
-  knowsLanguage: ['es-CR', 'en'],
+  knowsLanguage: ['es-CR', 'en', 'pt'],
   paymentAccepted: 'Efectivo, Tarjeta de débito, Tarjeta de crédito, SINPE Móvil',
   isAcceptingNewPatients: true,
   contactPoint: [
@@ -100,11 +100,14 @@ export const clinicSchema = {
       areaServed: 'CR',
     },
   ],
-  medicalSpecialty: ['PrimaryCare', 'Dietetics', 'Psychiatric', 'Physiotherapy', 'Nursing'],
+  medicalSpecialty: ['PrimaryCare', 'Endocrine', 'Dietetics', 'Psychiatric', 'Physiotherapy', 'Nursing'],
   availableService: [
     'Medicina general',
+    'Endocrinología',
     'Nutrición',
     'Psicología',
+    'Psicopedagogía',
+    'Terapia del lenguaje',
     'Psiquiatría',
     'Terapia física',
     'Enfermería',
@@ -117,6 +120,7 @@ export const clinicSchema = {
     name: 'Especialidades en Heredia',
     itemListElement: [
       { name: 'Consulta de medicina general', url: `${SITE_URL}/servicios/medicina` },
+      { name: 'Consulta de endocrinología', url: `${SITE_URL}/servicios/endocrinologia` },
       { name: 'Consulta de nutrición', url: `${SITE_URL}/servicios/nutricion` },
       { name: 'Consulta de psicología', url: `${SITE_URL}/servicios/psicologia` },
       { name: 'Consulta de psiquiatría', url: `${SITE_URL}/servicios/psiquiatria` },

@@ -16,33 +16,15 @@ import '../styles/global.css';
   ]}
   preloadImage="/services/agendar-hero.webp"
 >
-  <!-- Desktop: Header normal -->
-  <div class="hidden md:block">
-    <Header />
-  </div>
-  
-  <!-- Móvil -->
-  <div class="md:hidden fixed top-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-sm px-4 py-3 flex items-center justify-between">
-    <a href="/" class="inline-flex items-center text-white/80 hover:text-white text-sm transition-colors">
-      <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-      </svg>
-      Volver
-    </a>
-    <div class="flex items-center gap-2">
-      <img src="/neomed_icon.webp" alt="" width="512" height="488" decoding="async" class="h-5 w-auto" style="" />
-      <span class="text-white text-sm font-medium">Agenda tu cita</span>
-    </div>
-    <div class="w-14"></div>
-  </div>
+  <Header />
 
-  <!-- Hero with background image (desktop only) -->
-  <section class="relative pt-32 pb-16 overflow-hidden hidden md:block">
+  <!-- Hero compacto en móvil, amplio en escritorio -->
+  <section class="relative pt-24 pb-6 md:pt-32 md:pb-16 overflow-hidden">
     <div class="absolute inset-0 z-0">
       <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 to-slate-800/80 z-10"></div>
-      <img 
-        src="/services/agendar-hero.webp" 
-        alt="Clínica" 
+      <img
+        src="/services/agendar-hero.webp"
+        alt="Reserva de citas en NeoMed Clínica Integral"
         width="1600"
         height="1067"
         fetchpriority="high"
@@ -50,83 +32,73 @@ import '../styles/global.css';
         class="w-full h-full object-cover"
       />
     </div>
-    
+
     <div class="container mx-auto px-4 relative z-20">
       <div class="max-w-2xl mx-auto text-center">
-        <a 
-          href="/" 
-          class="inline-flex items-center text-white/70 hover:text-white mb-8 transition-colors group"
+        <a
+          href="/"
+          class="hidden md:inline-flex items-center text-white/70 hover:text-white mb-8 transition-colors group"
         >
           <svg class="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
           </svg>
           Volver al inicio
         </a>
-        
-        <h1 class="font-heading text-4xl md:text-5xl font-light text-white mb-4">
+
+        <h1 class="font-heading text-2xl md:text-5xl font-light text-white mb-2 md:mb-4">
           Agenda tu
-          <span class="font-semibold text-rgb(8, 140, 145)">cita</span>
+          <span class="font-semibold" style="color: rgb(8, 140, 145);">cita</span>
         </h1>
-        <p class="text-lg text-white/80 font-light">
+        <p class="text-sm md:text-lg text-white/80 font-light">
           Selecciona el servicio y horario que mejor se adapte a ti
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Móvil: iframe full-screen -->
-  <div class="md:hidden fixed top-[44px] left-0 right-0 bottom-0 z-40">
-    <iframe 
-      src="https://ehr.dyrsystems.com/booking/neomed" 
-      class="w-full h-full border-0"
-      title="Sistema de Reservas NeoMed"
-      loading="lazy"
-    ></iframe>
-  </div>
-
-  <!-- Desktop: Booking Section -->
-  <section class="py-16 bg-slate-50 hidden md:block">
-    <div class="container mx-auto px-4">
+  <!-- Booking Section (móvil y escritorio con un único iframe) -->
+  <section class="py-4 md:py-16 bg-slate-50">
+    <div class="container mx-auto px-2 sm:px-4">
       <div class="max-w-5xl mx-auto">
         <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
-          <iframe 
-            src="https://ehr.dyrsystems.com/booking/neomed" 
-            class="w-full border-0"
-            style="min-height: 1000px; height: calc(100vh - 200px);"
+          <iframe
+            src="https://ehr.dyrsystems.com/booking/neomed"
+            class="w-full border-0 min-h-[75dvh] md:min-h-[1000px]"
+            style="height: calc(100dvh - 180px);"
             title="Sistema de Reservas NeoMed"
             loading="lazy"
           ></iframe>
         </div>
-        
-        <!-- Info cards (only desktop) -->
-        <div class="grid md:grid-cols-3 gap-6 mt-12">
+
+        <!-- Info cards -->
+        <div class="grid md:grid-cols-3 gap-6 mt-8 md:mt-12 px-2 sm:px-0">
           <div class="text-center p-6 bg-white rounded-xl border border-slate-100">
             <div class="w-12 h-12 rounded-full bg-[rgb(240,252,252)] flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6 text-rgb(6, 112, 116)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-6 h-6" style="color: rgb(6, 112, 116);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
             </div>
-            <h3 class="font-medium text-slate-900 mb-2">Confirmación inmediata</h3>
+            <h2 class="font-medium text-slate-900 mb-2">Confirmación inmediata</h2>
             <p class="text-sm text-slate-500 font-light">Recibe confirmación de tu cita al instante</p>
           </div>
-          
+
           <div class="text-center p-6 bg-white rounded-xl border border-slate-100">
             <div class="w-12 h-12 rounded-full bg-[rgb(240,252,252)] flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6 text-rgb(6, 112, 116)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-6 h-6" style="color: rgb(6, 112, 116);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
               </svg>
             </div>
-            <h3 class="font-medium text-slate-900 mb-2">Flexibilidad total</h3>
+            <h2 class="font-medium text-slate-900 mb-2">Flexibilidad total</h2>
             <p class="text-sm text-slate-500 font-light">Reprograma o cancela sin complicaciones</p>
           </div>
-          
+
           <div class="text-center p-6 bg-white rounded-xl border border-slate-100">
             <div class="w-12 h-12 rounded-full bg-[rgb(240,252,252)] flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6 text-rgb(6, 112, 116)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-6 h-6" style="color: rgb(6, 112, 116);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
             </div>
-            <h3 class="font-medium text-slate-900 mb-2">Recordatorios</h3>
+            <h2 class="font-medium text-slate-900 mb-2">Recordatorios</h2>
             <p class="text-sm text-slate-500 font-light">Te recordamos tu cita por correo y SMS</p>
           </div>
         </div>
@@ -134,21 +106,5 @@ import '../styles/global.css';
     </div>
   </section>
 
-  <!-- Footer only desktop -->
-  <div class="hidden md:block">
-    <Footer />
-  </div>
+  <Footer />
 </Layout>
-
-<script>
-  // On mobile: block scrolling of the body so that only the iframe scrolls
-  const isMobile = window.matchMedia('(max-width: 767px)').matches;
-  if (isMobile) {
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.width = '100%';
-    document.body.style.height = '100%';
-  }
-</script>
-
-

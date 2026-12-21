@@ -66,16 +66,23 @@ const listSchema = {
   })),
 };
 
-const offerCatalogSchema =
+const serviceOfferSchema =
   precios.length > 0
     ? {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'CRC',
-        lowPrice: precioMin,
-        highPrice: precioMax,
-        offerCount: examenes.length,
-        availability: 'https://schema.org/InStock',
-        seller: { '@id': `${SITE_URL}/#clinica` },
+        '@type': 'Service',
+        '@id': `${SITE_URL}${canonical}#servicio`,
+        name: `Exámenes de ${categoryName} en Heredia`,
+        provider: { '@id': `${SITE_URL}/#clinica` },
+        areaServed: { '@type': 'City', name: 'Heredia' },
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'CRC',
+          lowPrice: precioMin,
+          highPrice: precioMax,
+          offerCount: examenes.length,
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': `${SITE_URL}/#clinica` },
+        },
       }
     : null;
 
@@ -98,7 +105,7 @@ const titulo = [
     { name: 'Laboratorio', href: '/laboratorio' },
     { name: categoryName, href: canonical },
   ]}
-  schema={offerCatalogSchema ? [listSchema, offerCatalogSchema] : [listSchema]}
+  schema={serviceOfferSchema ? [listSchema, serviceOfferSchema] : [listSchema]}
   pageType="MedicalWebPage"
 >
   <Header />

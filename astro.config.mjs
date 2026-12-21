@@ -38,7 +38,6 @@ export default defineConfig({
           item.changefreq = ChangeFreqEnum.MONTHLY;
         }
 
-        item.lastmod = new Date().toISOString();
         return item;
       },
     }),

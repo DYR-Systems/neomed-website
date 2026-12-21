@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Ubicacion from '../../components/Ubicacion.astro';
+import EspecialistasArea from '../../components/EspecialistasArea.astro';
 import '../../styles/global.css';
 
 const includes = [
@@ -270,6 +271,12 @@ const serviceSchema = {
       </div>
     </div>
   </section>
+
+  <EspecialistasArea
+    roles={['Medicina', 'Nutrición']}
+    titulo="Equipo médico y nutricional"
+    background="slate"
+  />
 
   <!-- FAQ -->
   <section class="py-20 bg-white">

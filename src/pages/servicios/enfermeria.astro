@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Ubicacion from '../../components/Ubicacion.astro';
+import EspecialistasArea from '../../components/EspecialistasArea.astro';
 import '../../styles/global.css';
 
 const benefits = [
@@ -15,6 +16,39 @@ const benefits = [
   'Atención a pacientes crónicos',
   'Cuidados paliativos'
 ];
+
+const faqs = [
+  {
+    q: '¿Necesito receta médica para aplicar inyecciones o medicamentos?',
+    a: 'Para la aplicación de medicamentos o sueroterapia se recomienda contar con indicación médica vigente. Si tienes dudas antes de tu cita, consúltanos por WhatsApp al 7049-4362.',
+  },
+  {
+    q: '¿Realizan curaciones y cuidados post-operatorios?',
+    a: 'Sí. Ofrecemos curaciones de heridas, retiro de puntos, control de signos vitales, canalización de vía intravenosa y seguimiento post-operatorio.',
+  },
+  {
+    q: '¿Atienden solo con cita previa?',
+    a: 'Sí, para brindarte atención oportuna y sin esperas trabajamos con cita previa. Puedes agendar en línea o por WhatsApp.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const serviceSchema = {
+  '@type': 'MedicalBusiness',
+  name: 'Servicios de enfermería en Heredia — NeoMed',
+  description:
+    'Servicios de enfermería en Heredia, Costa Rica: aplicación de inyecciones, curaciones, control de signos vitales, sueroterapia y cuidados post-operatorios.',
+  medicalSpecialty: 'Nursing',
+  areaServed: { '@type': 'City', name: 'Heredia' },
+};
 ---
 
 <Layout
@@ -27,6 +61,8 @@ const benefits = [
     { name: 'Especialidades', href: '/servicios' },
     { name: 'Enfermería', href: '/servicios/enfermeria' },
   ]}
+  schema={[serviceSchema, faqSchema]}
+  pageType="MedicalWebPage"
   preloadImage="/services/enfermeria.webp"
 >
   <Header />
@@ -94,6 +130,32 @@ const benefits = [
               </svg>
               <span class="text-slate-700 font-light">{benefit}</span>
             </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EspecialistasArea roles={['Enfermería']} titulo="Equipo de Enfermería" />
+
+  <!-- FAQ Section -->
+  <section class="py-20 bg-white border-t border-slate-100">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="font-heading text-3xl md:text-4xl font-light text-slate-900 mb-10 text-center">
+          Preguntas <span class="font-semibold">frecuentes</span>
+        </h2>
+        <div class="space-y-4">
+          {faqs.map((faq) => (
+            <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-6">
+              <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+                <h3 class="font-heading text-lg font-semibold text-slate-900">{faq.q}</h3>
+                <svg class="w-5 h-5 mt-1 flex-shrink-0 text-cyan-600 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <p class="mt-4 text-slate-600 font-light leading-relaxed">{faq.a}</p>
+            </details>
           ))}
         </div>
       </div>

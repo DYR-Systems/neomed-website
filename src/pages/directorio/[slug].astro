@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 import { getDirectorio } from '../../data/directorio';
 import type { Profesional } from '../../data/directorio';
+import { SITE_URL } from '../../data/site';
 
 export async function getStaticPaths() {
   const directorio = await getDirectorio();
@@ -29,23 +30,46 @@ const aboutParrafos = (prof.about ?? '')
   .map((p) => p.trim())
   .filter(Boolean);
 
+const esMedico = prof.role === 'Medicina' || prof.role === 'Psiquiatría';
+const especialidad = prof.banner || prof.role;
+const profileUrl = `${SITE_URL}/directorio/${prof.slug}`;
+
+const medicalSpecialty = prof.banner.toLowerCase().includes('endocrin')
+  ? 'Endocrine'
+  : prof.role === 'Psiquiatría'
+    ? 'Psychiatric'
+    : 'PrimaryCare';
+
 const personSchema = {
-  '@type': 'Physician',
+  '@type': esMedico ? 'Physician' : 'Person',
+  '@id': `${profileUrl}#profesional`,
+  url: profileUrl,
   name: nombre,
-  jobTitle: prof.role,
+  jobTitle: especialidad,
   description: prof.about || prof.banner,
   image: new URL(prof.image, Astro.site ?? Astro.url).href,
   knowsLanguage: prof.languages,
   knowsAbout: [...prof.specialties, ...prof.procedures],
-  medicalSpecialty: prof.role,
+  ...(esMedico ? { medicalSpecialty } : {}),
+  ...(prof.code
+    ? {
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Licencia profesional',
+          identifier: prof.code,
+        },
+      }
+    : {}),
   areaServed: { '@type': 'City', name: 'Heredia' },
-  worksFor: { '@id': `${new URL('/', Astro.site ?? Astro.url).href.replace(/\/$/, '')}/#clinica` },
+  worksFor: { '@id': `${SITE_URL}/#clinica` },
 };
 
 const bannerPart = prof.banner ? ` ${prof.banner}.` : '';
 const titulo = [
+  `${nombre} — ${especialidad} en Heredia | NeoMed`,
+  `${nombre} — ${especialidad} | NeoMed Heredia`,
   `${nombre} — ${prof.role} en Heredia | NeoMed`,
-  `${nombre} — ${prof.role} | NeoMed Heredia`,
+  `${nombre} — ${especialidad}`,
   `${nombre} — ${prof.role}`,
 ].find((t) => t.length <= 65) ?? `${nombre} — ${prof.role}`;
 ---
@@ -62,6 +86,7 @@ const titulo = [
     { name: prof.name, href: `/directorio/${prof.slug}` },
   ]}
   schema={personSchema}
+  pageType="MedicalWebPage"
 >
   <Header />
 

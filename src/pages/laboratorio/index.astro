@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 import { getExamenes, getCategorias } from '../../data/examenes';
+import { SITE_URL } from '../../data/site';
 
 const examenes = await getExamenes();
 const categorias = await getCategorias();
@@ -19,6 +20,19 @@ const slugify = (value: string) =>
 const categoriasConExamenes = [...new Set(examenes.map((e) => e.category).filter(Boolean))].sort(
   (a, b) => a.localeCompare(b, 'es')
 );
+
+const listSchema = {
+  '@type': 'ItemList',
+  '@id': `${SITE_URL}/laboratorio#categorias`,
+  name: 'Categorías de exámenes de laboratorio — NeoMed',
+  numberOfItems: categoriasConExamenes.length,
+  itemListElement: categoriasConExamenes.map((cat, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `Exámenes de ${cat}`,
+    url: `${SITE_URL}/laboratorio/categoria/${slugify(cat)}`,
+  })),
+};
 ---
 
 <Layout
@@ -30,6 +44,8 @@ const categoriasConExamenes = [...new Set(examenes.map((e) => e.category).filter
     { name: 'Inicio', href: '/' },
     { name: 'Laboratorio', href: '/laboratorio' },
   ]}
+  schema={listSchema}
+  pageType="MedicalWebPage"
 >
   <Header />
 

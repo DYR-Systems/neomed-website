@@ -331,9 +331,19 @@ else ok('las dimensiones OG solo se declaran con la imagen por defecto');
 
 // ---------- 13. cobertura MedicalWebPage ----------
 head('Cobertura MedicalWebPage');
+const especialidades = [
+  '/servicios/medicina',
+  '/servicios/endocrinologia',
+  '/servicios/nutricion',
+  '/servicios/psicologia',
+  '/servicios/psiquiatria',
+  '/servicios/control-metabolico',
+  '/servicios/terapia-fisica',
+  '/servicios/enfermeria',
+];
 const shouldBeMedical = [...routes].filter((r) =>
   /^\/laboratorio\/[^/]+$/.test(r) || /^\/laboratorio\/categoria\//.test(r) ||
-  ['/servicios/medicina', '/servicios/nutricion', '/servicios/psicologia', '/servicios/control-metabolico'].includes(r)
+  r === '/laboratorio' || especialidades.includes(r)
 );
 const notMedical = shouldBeMedical.filter((r) => !pages.find((p) => p.route === r).html.includes('"MedicalWebPage"'));
 if (notMedical.length) err(`sin MedicalWebPage: ${notMedical.slice(0, 5).join(', ')}`);
@@ -341,7 +351,6 @@ else ok(`${shouldBeMedical.length} páginas clínicas marcadas como MedicalWebPa
 
 // ---------- 14. componente Ubicacion ----------
 head('Componente de ubicación');
-const especialidades = ['/servicios/medicina', '/servicios/nutricion', '/servicios/psicologia', '/servicios/control-metabolico', '/servicios/terapia-fisica', '/servicios/enfermeria'];
 for (const r of especialidades) {
   const p = pages.find((x) => x.route === r);
   if (!p) { err(`falta la página ${r}`); continue; }
@@ -351,7 +360,7 @@ for (const r of especialidades) {
   if (addr < 1) err(`${r}: sin <address>`);
   if (/ubicados y cuál es el horario/.test(p.html)) err(`${r}: aún tiene la FAQ de ubicación`);
 }
-ok('las 6 especialidades tienen mapa, <address> y sin FAQ de ubicación');
+ok(`las ${especialidades.length} especialidades tienen mapa, <address> y sin FAQ de ubicación`);
 
 // ---------- 15. densidad de keyword ----------
 head('Densidad de "Heredia" en contenido visible');

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Ubicacion from '../../components/Ubicacion.astro';
+import EspecialistasArea from '../../components/EspecialistasArea.astro';
 import '../../styles/global.css';
 
 const benefits = [
@@ -130,9 +131,16 @@ const serviceSchema = {
             </div>
           ))}
         </div>
+
+        <p class="mt-8 text-slate-600 font-light">
+          ¿Necesitas atención especializada en tiroides, diabetes o trastornos hormonales? Conoce nuestra consulta de
+          <a href="/servicios/endocrinologia" class="font-medium text-cyan-700 hover:text-cyan-800 underline underline-offset-2 transition-colors">endocrinología</a>.
+        </p>
       </div>
     </div>
   </section>
+
+  <EspecialistasArea roles={['Medicina']} titulo="Equipo de Medicina" />
 
   <!-- FAQ Section -->
   <section class="py-20 bg-white border-t border-slate-100">

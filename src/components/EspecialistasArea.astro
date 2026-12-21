@@ -1,0 +1,99 @@
+---
+import { getDirectorio } from '../data/directorio';
+
+interface Props {
+  roles?: string[];
+  slugs?: string[];
+  titulo?: string;
+  subtitulo?: string;
+  background?: 'white' | 'slate';
+}
+
+const {
+  roles,
+  slugs,
+  titulo = 'Nuestro equipo',
+  subtitulo = 'Conoce a los especialistas que atienden en esta área.',
+  background = 'white',
+} = Astro.props;
+
+const todos = await getDirectorio();
+
+const especialistas = slugs?.length
+  ? slugs
+      .map((slug) => todos.find((p) => p.slug === slug))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  : roles?.length
+    ? todos.filter((p) => roles.includes(p.role))
+    : [];
+
+const bgSection = background === 'slate' ? 'bg-slate-50' : 'bg-white';
+const bgCard = background === 'slate' ? 'bg-white' : 'bg-slate-50';
+---
+
+{especialistas.length > 0 && (
+  <section class={`py-20 ${bgSection} border-t border-slate-100`}>
+    <div class="container mx-auto px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: rgb(6, 112, 116);">
+            Especialistas
+          </p>
+          <h2 class="font-heading text-3xl md:text-4xl font-light text-slate-900 mb-3">
+            {titulo}
+          </h2>
+          <p class="text-slate-500 font-light max-w-2xl mx-auto">
+            {subtitulo}
+          </p>
+        </div>
+
+        <div class={`grid gap-6 ${especialistas.length === 1 ? 'max-w-2xl mx-auto' : 'md:grid-cols-2'}`}>
+          {especialistas.map((prof) => (
+            <a
+              href={`/directorio/${prof.slug}`}
+              class={`flex items-start gap-5 p-6 rounded-2xl ${bgCard} border border-slate-100 hover:border-cyan-200 hover:shadow-lg transition-all duration-300 group`}
+            >
+              <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden ring-4 ring-cyan-50 flex-shrink-0">
+                <img
+                  src={prof.thumbImage}
+                  alt={prof.name}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                  style={prof.imagePosition ? `object-position: 50% ${prof.imagePosition};` : ''}
+                />
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-heading text-lg font-semibold text-slate-900 group-hover:text-cyan-700 transition-colors">
+                  {prof.name}
+                </h3>
+                <p class="text-cyan-600 font-medium text-sm mb-2">
+                  {prof.banner || prof.role}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  {prof.specialties.slice(0, 3).map((spec) => (
+                    <span class="inline-block bg-cyan-50 text-cyan-700 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                      {spec}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="text-center mt-10">
+          <a
+            href="/directorio"
+            class="inline-flex items-center gap-2 font-medium text-cyan-700 hover:text-cyan-800 transition-colors"
+          >
+            Ver todo el directorio médico
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

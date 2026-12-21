@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Ubicacion from '../../components/Ubicacion.astro';
+import EspecialistasArea from '../../components/EspecialistasArea.astro';
 import '../../styles/global.css';
 
 const benefits = [
@@ -173,6 +174,8 @@ const serviceSchema = {
       </div>
     </div>
   </section>
+
+  <EspecialistasArea roles={['Nutrición']} titulo="Equipo de Nutrición" background="slate" />
 
   <!-- FAQ Section -->
   <section class="py-20 bg-slate-50 border-t border-slate-100">

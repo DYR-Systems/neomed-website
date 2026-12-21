@@ -4,9 +4,23 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 import { getDirectorio, getCategoriasMedicas } from '../../data/directorio';
+import { SITE_URL } from '../../data/site';
 
 const directorio = await getDirectorio();
 const categoriasMedicas = await getCategoriasMedicas();
+
+const listSchema = {
+  '@type': 'ItemList',
+  '@id': `${SITE_URL}/directorio#lista`,
+  name: 'Directorio médico en Heredia — NeoMed',
+  numberOfItems: directorio.length,
+  itemListElement: directorio.map((prof, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: prof.name,
+    url: `${SITE_URL}/directorio/${prof.slug}`,
+  })),
+};
 ---
 
 <Layout
@@ -18,6 +32,7 @@ const categoriasMedicas = await getCategoriasMedicas();
     { name: 'Inicio', href: '/' },
     { name: 'Directorio', href: '/directorio' },
   ]}
+  schema={listSchema}
 >
   <Header />
 
@@ -36,7 +51,7 @@ const categoriasMedicas = await getCategoriasMedicas();
     <div class="container mx-auto px-4 relative z-10">
       <div class="max-w-3xl mx-auto">
         <h1 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-8 text-center">
-          Agenda tu cita
+          Directorio Médico
         </h1>
 
         <!-- Search Bar -->
@@ -120,13 +135,13 @@ const categoriasMedicas = await getCategoriasMedicas();
   <section class="py-12 md:py-16 bg-slate-50 min-h-[40vh]">
     <div class="container mx-auto px-4">
 
-      <!-- Results header (hidden until search) -->
-      <div id="resultados-header" class="max-w-5xl mx-auto mb-6 hidden">
+      <!-- Results header -->
+      <div id="resultados-header" class="max-w-5xl mx-auto mb-6">
         <div class="flex items-center justify-between">
           <p class="text-slate-600 text-sm">
-            <span id="resultados-count"></span> resultado(s) encontrados
+            <span id="resultados-count">{directorio.length}</span> resultado(s) encontrados
           </p>
-          <button id="limpiar-busqueda" class="text-cyan-600 hover:text-cyan-700 text-sm font-medium cursor-pointer flex items-center gap-1 transition-colors">
+          <button id="limpiar-busqueda" class="hidden text-cyan-600 hover:text-cyan-700 text-sm font-medium cursor-pointer flex items-center gap-1 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -135,8 +150,8 @@ const categoriasMedicas = await getCategoriasMedicas();
         </div>
       </div>
 
-      <!-- Directory Cards (hidden by default) -->
-      <div id="directorio-grid" class="max-w-5xl mx-auto space-y-6 hidden">
+      <!-- Directory Cards -->
+      <div id="directorio-grid" class="max-w-5xl mx-auto space-y-6">
         {directorio.map((prof, index) => (
           <a 
             href={`/directorio/${prof.slug}`}
@@ -197,15 +212,6 @@ const categoriasMedicas = await getCategoriasMedicas();
         </svg>
         <p class="text-slate-500 text-lg">No se encontraron profesionales con ese criterio</p>
         <p class="text-slate-400 text-sm mt-1">Intenta con otro nombre o especialidad</p>
-      </div>
-
-      <!-- Initial prompt (shown when no search active) -->
-      <div id="directorio-prompt" class="text-center py-16 max-w-5xl mx-auto">
-        <svg class="w-16 h-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <p class="text-slate-500 text-lg">Busca un profesional por nombre, especialidad o procedimiento</p>
-        <p class="text-slate-400 text-sm mt-1">O selecciona una especialidad arriba para ver los profesionales disponibles</p>
       </div>
 
     </div>
@@ -286,7 +292,6 @@ const categoriasMedicas = await getCategoriasMedicas();
     const selectFilter = document.getElementById('directorio-select') as HTMLSelectElement;
     const grid = document.getElementById('directorio-grid') as HTMLElement;
     const noResults = document.getElementById('directorio-no-results');
-    const prompt = document.getElementById('directorio-prompt');
     const resultadosHeader = document.getElementById('resultados-header');
     const resultadosCount = document.getElementById('resultados-count');
     const limpiarBtn = document.getElementById('limpiar-busqueda');
@@ -317,9 +322,8 @@ const categoriasMedicas = await getCategoriasMedicas();
     // Show results UI
     function showResults(count: number) {
       hasSearched = true;
-      grid?.classList.remove('hidden');
-      prompt?.classList.add('hidden');
       resultadosHeader?.classList.remove('hidden');
+      limpiarBtn?.classList.remove('hidden');
       if (resultadosCount) resultadosCount.textContent = String(count);
       noResults?.classList.toggle('hidden', count > 0);
       grid?.classList.toggle('hidden', count === 0);
@@ -331,9 +335,10 @@ const categoriasMedicas = await getCategoriasMedicas();
       activeFilter = '';
       if (searchInput) searchInput.value = '';
       if (selectFilter) selectFilter.value = '';
-      grid?.classList.add('hidden');
-      prompt?.classList.remove('hidden');
-      resultadosHeader?.classList.add('hidden');
+      grid?.classList.remove('hidden');
+      resultadosHeader?.classList.remove('hidden');
+      limpiarBtn?.classList.add('hidden');
+      if (resultadosCount) resultadosCount.textContent = String(cards.length);
       noResults?.classList.add('hidden');
       especialidadesSection?.classList.remove('hidden');
       sessionStorage.removeItem('directorio-state');
