@@ -12,8 +12,8 @@ procedures:
   - Pre y post operatorio
   - Rehabilitación funcional
   - Readaptación deportiva
-  - "Rehabilitación de lesiones músculares "
-  - Rehabilitación de lesiones sistema nervioso central(•Evento Cerebro Vascular
+  - Rehabilitación de lesiones musculares
+  - Rehabilitación de lesiones del sistema nervioso central (Evento Cerebro Vascular)
 locationDetail: Heredia, Costa Rica
 enfoque: Adulto
 about: >

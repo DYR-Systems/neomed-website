@@ -103,6 +103,8 @@ const buildTitle = () => {
     `${exam.name} — Precio ${precioFormateado} | Laboratorio NeoMed`,
     `${exam.name} — ${precioFormateado} | Laboratorio NeoMed`,
     `${exam.name} — ${precioFormateado} | NeoMed`,
+    `${exam.name} | NeoMed`,
+    `${exam.name}`,
   ];
   return candidatos.find((t) => t.length <= 65) ?? candidatos[candidatos.length - 1];
 };

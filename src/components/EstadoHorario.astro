@@ -23,10 +23,10 @@ for (const bloque of OPENING_HOURS) {
 <div
   data-horario
   aria-live="polite"
-  class={`horario-pill inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 backdrop-blur-md opacity-0 transition-opacity duration-500 ${className}`}
+  class={`horario-pill inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-2.5 min-h-[42px] max-w-full backdrop-blur-md opacity-0 transition-opacity duration-500 ${className}`}
 >
   <span data-horario-dot class="h-2.5 w-2.5 rounded-full bg-amber-400 shrink-0"></span>
-  <span data-horario-texto class="text-sm md:text-base font-medium whitespace-nowrap"></span>
+  <span data-horario-texto class="text-sm md:text-base font-medium whitespace-normal sm:whitespace-nowrap text-center"></span>
 </div>
 
 <script define:vars={{ schedule }}>

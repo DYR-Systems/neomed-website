@@ -21,20 +21,31 @@ export const GET: APIRoute = async () => {
     (h) => `${h.days.length > 1 ? 'Lunes a viernes' : 'Sábados'}: ${h.opens} a ${h.closes}`
   ).join(' | ');
 
+  const idiomas = [
+    ...new Set(
+      directorio
+        .flatMap((p) => p.data.languages ?? [])
+        .map((l) => l.trim().toLowerCase())
+        .filter(Boolean)
+    ),
+  ].sort((a, b) => a.localeCompare(b, 'es'));
+
   const especialidades = [
     ['Medicina general', '/servicios/medicina', 'Consulta médica, chequeos preventivos y control de diabetes e hipertensión.'],
+    ['Endocrinología', '/servicios/endocrinologia', 'Diagnóstico y manejo de diabetes, resistencia a la insulina, tiroides, obesidad, menopausia, osteoporosis y trastornos hormonales.'],
     ['Nutrición', '/servicios/nutricion', 'Planes alimenticios para bajar de peso, nutrición deportiva y análisis InBody.'],
     ['Psicología', '/servicios/psicologia', 'Terapia para ansiedad, depresión, estrés, pareja e infantil.'],
     ['Psiquiatría', '/servicios/psiquiatria', 'Valoración médica y manejo de medicación para depresión, ansiedad, TDAH, trastorno bipolar e insomnio.'],
     ['Control metabólico', '/servicios/control-metabolico', 'Programa médico-nutricional para bajar de peso con exámenes de laboratorio e InBody.'],
     ['Terapia física', '/servicios/terapia-fisica', 'Fisioterapia, rehabilitación post-lesión y tratamiento del dolor.'],
     ['Enfermería', '/servicios/enfermeria', 'Inyecciones, curaciones, signos vitales y cuidados post-operatorios.'],
+    ['Psicopedagogía y terapia del lenguaje', '/directorio', 'Evaluación psicopedagógica, estimulación del lenguaje y acompañamiento infantil y adolescente.'],
     ['Laboratorio clínico', '/laboratorio', `${examenes.length} exámenes con precios públicos.`],
   ];
 
   const body = `# ${CLINIC.name}
 
-> Clínica médica integral en ${CLINIC.city}, Costa Rica. Reúne medicina general, nutrición, psicología, psiquiatría, terapia física, enfermería, control metabólico con análisis de composición corporal InBody y laboratorio clínico propio con ${examenes.length} exámenes de precio público.
+> Clínica médica integral en ${CLINIC.city}, Costa Rica. Reúne medicina general, endocrinología, nutrición, psicología, psiquiatría, terapia física, enfermería, control metabólico con análisis de composición corporal InBody y laboratorio clínico propio con ${examenes.length} exámenes de precio público.
 
 ## Datos de la clínica
 
@@ -44,7 +55,7 @@ export const GET: APIRoute = async () => {
 - Correo: ${CLINIC.email}
 - Horario: ${horario}. Domingos cerrado. Atención con cita previa.
 - Coordenadas: ${CLINIC.latitude}, ${CLINIC.longitude}
-- Idiomas de atención: español
+- Idiomas de atención: ${idiomas.join(', ') || 'español'}
 - Formas de pago: efectivo, tarjeta de débito, tarjeta de crédito y SINPE Móvil
 - Seguros: INS, ASSA, MAPFRE, BMI, Sagicor, Pan-American, MediSmart, EBS y ADISA
 - Consulta virtual disponible para pacientes de todo Costa Rica
@@ -65,7 +76,17 @@ ${especialidades.map(([nombre, href, desc]) => `- [${nombre}](${SITE_URL}${href}
 
 ## Profesionales
 
-${directorio.map((p) => `- [${p.data.name}](${SITE_URL}/directorio/${p.id}): ${p.data.role}${p.data.code ? ` (código ${p.data.code})` : ''}`).join('\n')}
+${directorio
+  .slice()
+  .sort((a, b) => a.data.name.trim().localeCompare(b.data.name.trim(), 'es'))
+  .map((p) => {
+    const name = p.data.name.trim();
+    const role = p.data.role.trim();
+    const banner = (p.data.banner ?? '').trim();
+    const specialty = banner && banner.toLowerCase() !== role.toLowerCase() ? `${role} — ${banner}` : role;
+    return `- [${name}](${SITE_URL}/directorio/${p.id}): ${specialty}${p.data.code ? ` (código ${p.data.code.trim()})` : ''}`;
+  })
+  .join('\n')}
 
 ## Categorías de laboratorio
 

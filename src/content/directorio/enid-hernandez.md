@@ -22,7 +22,7 @@ procedures:
   - Evaluación de idoneidad mental para trabajar con PME
   - Evaluación de idoneidad mental para portación de armas de fuego
 locationDetail: Heredia, Costa Rica
-enfoque: " Infantil, adolescentes y adultos"
+enfoque: Infantil, adolescentes y adultos
 about: >
   Cuenta con una Maestría Profesional en Psicopedagogía, Formación Clínica en
   Terapia Breve Estratégica y una Maestría en Terapia Cognitivo Conductual por

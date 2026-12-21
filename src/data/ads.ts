@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import pantalla from '../content/ads/pantalla.json';
 
 export type AdOrientacion = 'auto' | 'horizontal' | 'vertical';
@@ -81,10 +83,11 @@ function extractYoutubeId(input: unknown): string | null {
   return YOUTUBE_ID.test(candidate) ? candidate : null;
 }
 
-// Solo se aceptan imágenes subidas por el CMS a /ads: nunca URLs externas.
+// Solo se aceptan imágenes subidas por el CMS a /ads que existan en public/: nunca URLs externas.
 function sanitizeImagePath(input: unknown): string | null {
   const value = String(input ?? '').trim();
   if (!value.startsWith('/ads/') || value.includes('..') || value.includes('//')) return null;
+  if (!fs.existsSync(path.join(process.cwd(), 'public', value.slice(1)))) return null;
   return encodeURI(value);
 }
 

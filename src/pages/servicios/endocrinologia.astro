@@ -1,0 +1,223 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Ubicacion from '../../components/Ubicacion.astro';
+import EspecialistasArea from '../../components/EspecialistasArea.astro';
+import '../../styles/global.css';
+
+const benefits = [
+  'Diagnóstico y control de diabetes',
+  'Resistencia a la insulina y síndrome metabólico',
+  'Manejo médico de sobrepeso y obesidad',
+  'Trastornos tiroideos (hipotiroidismo, hipertiroidismo, nódulos)',
+  'Atención integral en menopausia',
+  'Osteoporosis y trastornos del calcio',
+  'Evaluación de masas suprarrenales',
+  'Trastornos de la glándula hipófisis',
+];
+
+const faqs = [
+  {
+    q: '¿Cuándo conviene consultar con un endocrinólogo?',
+    a: 'Es recomendable acudir si presentas diabetes, resistencia a la insulina, cambios de peso sin causa aparente, alteraciones de tiroides, síntomas de menopausia, osteoporosis, alteraciones del calcio o hallazgos en glándulas suprarrenales o hipófisis.',
+  },
+  {
+    q: '¿Necesito referencia médica para agendar?',
+    a: 'No. Puedes agendar tu consulta directamente por WhatsApp al 7049-4362 o en línea desde la página de agendar.',
+  },
+  {
+    q: '¿Pueden hacer los exámenes hormonales en el mismo lugar?',
+    a: 'Sí. Contamos con laboratorio clínico propio en la clínica, donde puedes realizarte estudios de tiroides, insulina, hemoglobina glicosilada y otros exámenes hormonales para agilizar tu diagnóstico y seguimiento.',
+    link: { href: '/laboratorio/categoria/hormonas', label: 'Ver exámenes de hormonas' },
+  },
+  {
+    q: '¿Atienden en inglés?',
+    a: 'Sí. Ofrecemos consulta de endocrinología tanto en español como en inglés, con un enfoque integral y práctico para mejorar tu salud a largo plazo.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const serviceSchema = {
+  '@type': 'MedicalBusiness',
+  name: 'Endocrinólogo en Heredia — NeoMed',
+  description:
+    'Consulta de endocrinología en Heredia, Costa Rica. Diagnóstico y tratamiento de diabetes, resistencia a la insulina, tiroides, obesidad, menopausia, osteoporosis y trastornos hormonales.',
+  medicalSpecialty: 'Endocrine',
+  areaServed: { '@type': 'City', name: 'Heredia' },
+};
+---
+
+<Layout
+  title="Endocrinólogo en Heredia | Diabetes y tiroides — NeoMed"
+  rawTitle={true}
+  description="Consulta de endocrinología en Heredia: diabetes, resistencia a la insulina, tiroides, obesidad, menopausia, osteoporosis y trastornos hormonales. Agenda al 7049-4362."
+  keywords="endocrinologo Heredia, endocrinologia Heredia, tiroides Heredia, diabetes Heredia, resistencia a la insulina Heredia, menopausia Heredia, osteoporosis Costa Rica"
+  breadcrumbs={[
+    { name: 'Inicio', href: '/' },
+    { name: 'Especialidades', href: '/servicios' },
+    { name: 'Endocrinología', href: '/servicios/endocrinologia' },
+  ]}
+  schema={[serviceSchema, faqSchema]}
+  pageType="MedicalWebPage"
+  preloadImage="/services/medicina_general.webp"
+>
+  <Header />
+
+  <!-- Hero con imagen de fondo -->
+  <section class="relative pt-32 pb-16 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 to-slate-800/80 z-10"></div>
+      <img
+        src="/services/medicina_general.webp"
+        alt="Consulta de endocrinología en NeoMed"
+        width="1200"
+        height="1800"
+        fetchpriority="high"
+        decoding="async"
+        class="w-full h-full object-cover object-[center_18%]"
+      />
+    </div>
+
+    <div class="container mx-auto px-4 relative z-20">
+      <div class="max-w-4xl">
+        <a
+          href="/servicios"
+          class="inline-flex items-center text-white/70 hover:text-white mb-8 transition-colors group"
+        >
+          <svg class="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Servicios
+        </a>
+
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-2xl backdrop-blur-sm flex items-center justify-center" style="background-color: rgba(6, 112, 116, 0.2);">
+            <svg class="w-8 h-8" style="color: rgb(10, 160, 165);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h1 class="font-heading text-4xl md:text-5xl font-light text-white">
+            <span class="font-semibold" style="color: rgb(8, 140, 145);">Endocrinología</span>
+          </h1>
+        </div>
+
+        <p class="text-lg text-white/80 font-light leading-relaxed">
+          Atención integral y práctica para el diagnóstico y control de diabetes, tiroides,
+          metabolismo y trastornos hormonales, enfocada en mejorar tu salud a largo plazo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="py-20 bg-slate-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-5xl mx-auto">
+        <p class="text-sm font-semibold uppercase tracking-wider mb-4" style="color: rgb(6, 112, 116);">Áreas de atención</p>
+        <h2 class="font-heading text-3xl md:text-4xl font-light text-slate-900 mb-12">
+          Servicios de <span class="font-semibold">Endocrinología</span>
+        </h2>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          {benefits.map((benefit) => (
+            <div class="flex items-start gap-3 bg-white p-6 rounded-xl border border-slate-100 hover:shadow-md transition-shadow">
+              <svg class="w-6 h-6 flex-shrink-0 mt-0.5" style="color: rgb(6, 112, 116);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span class="text-slate-700 font-light">{benefit}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-6 text-sm">
+          <a href="/laboratorio/categoria/hormonas" class="inline-flex items-center gap-1.5 font-medium text-cyan-700 hover:text-cyan-800 transition-colors">
+            Exámenes de hormonas
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="/servicios/control-metabolico" class="inline-flex items-center gap-1.5 font-medium text-cyan-700 hover:text-cyan-800 transition-colors">
+            Programa de control metabólico e InBody
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EspecialistasArea
+    slugs={['dr-alejandro-corella']}
+    titulo="Especialista en Endocrinología"
+    subtitulo="Atención en español e inglés con enfoque integral y práctico."
+  />
+
+  <!-- FAQ Section -->
+  <section class="py-20 bg-white border-t border-slate-100">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="font-heading text-3xl md:text-4xl font-light text-slate-900 mb-10 text-center">
+          Preguntas <span class="font-semibold">frecuentes</span>
+        </h2>
+        <div class="space-y-4">
+          {faqs.map((faq) => (
+            <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-6">
+              <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+                <h3 class="font-heading text-lg font-semibold text-slate-900">{faq.q}</h3>
+                <svg class="w-5 h-5 mt-1 flex-shrink-0 text-cyan-600 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <p class="mt-4 text-slate-600 font-light leading-relaxed">{faq.a}</p>
+              {faq.link && (
+                <a href={faq.link.href} class="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-cyan-700 hover:text-cyan-800 transition-colors">
+                  {faq.link.label}
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              )}
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Ubicacion background="white" />
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="font-heading text-3xl md:text-4xl font-light text-slate-900 mb-6">
+          ¿Necesitas una <span class="font-semibold" style="color: rgb(6, 112, 116);">valoración endocrinológica</span>?
+        </h2>
+        <p class="text-lg text-slate-500 mb-8 font-light">
+          Agenda tu consulta y recibe un plan integral adaptado a tus objetivos de salud
+        </p>
+        <a
+          href="/agendar"
+          class="inline-flex items-center gap-2 bg-[#067074] hover:bg-[#088c91] text-white px-10 py-4 rounded-full transition-all duration-300 hover:scale-105 text-lg font-medium shadow-lg"
+        >
+          <span>Agendar cita</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

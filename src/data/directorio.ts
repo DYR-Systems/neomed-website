@@ -20,6 +20,7 @@ export interface Profesional {
 
 /** Miniatura webp generada por scripts/optimize-images.mjs a partir de la imagen original. */
 export function thumbOf(image: string): string {
+  if (/-thumb\.webp$/i.test(image)) return image;
   return image.replace(/\.(jpe?g|png|webp)$/i, '-thumb.webp');
 }
 
@@ -29,26 +30,32 @@ export interface CategoriaMedica {
   icon: string;
 }
 
+function normalizeImagePosition(pos: string): string {
+  const trimmed = pos.trim();
+  if (!trimmed) return '';
+  return /^\d+(\.\d+)?$/.test(trimmed) ? `${trimmed}%` : trimmed;
+}
+
 export async function getDirectorio(): Promise<Profesional[]> {
   const entries = await getCollection('directorio');
   return entries
-    .sort((a, b) => a.data.name.localeCompare(b.data.name, 'es'))
+    .sort((a, b) => a.data.name.trim().localeCompare(b.data.name.trim(), 'es'))
     .map((entry) => ({
       slug: entry.id,
-      name: entry.data.name,
-      role: entry.data.role,
-      banner: entry.data.banner,
-      code: entry.data.code || '',
-      image: entry.data.image,
-      thumbImage: thumbOf(entry.data.image),
-      imagePosition: entry.data.imagePosition || '',
-      location: entry.data.location || 'NeoMed - Consulta Principal',
-      locationDetail: entry.data.locationDetail || 'Heredia, Costa Rica',
-      enfoque: entry.data.enfoque || '',
-      about: entry.data.about || '',
-      specialties: entry.data.specialties || [],
-      procedures: entry.data.procedures || [],
-      languages: entry.data.languages || ['Español'],
+      name: entry.data.name.trim(),
+      role: entry.data.role.trim(),
+      banner: entry.data.banner.trim(),
+      code: (entry.data.code || '').trim(),
+      image: entry.data.image.trim(),
+      thumbImage: thumbOf(entry.data.image.trim()),
+      imagePosition: normalizeImagePosition(entry.data.imagePosition || ''),
+      location: (entry.data.location || 'NeoMed - Consulta Principal').trim(),
+      locationDetail: (entry.data.locationDetail || 'Heredia, Costa Rica').trim(),
+      enfoque: (entry.data.enfoque || '').trim(),
+      about: (entry.data.about || '').trim(),
+      specialties: (entry.data.specialties || []).map((s) => s.trim()).filter(Boolean),
+      procedures: (entry.data.procedures || []).map((p) => p.trim()).filter(Boolean),
+      languages: (entry.data.languages || ['Español']).map((l) => l.trim()).filter(Boolean),
     }));
 }
 

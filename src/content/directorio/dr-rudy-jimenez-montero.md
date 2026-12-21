@@ -1,11 +1,11 @@
 ---
-name: " Dr. Rudy Jiménez Montero "
+name: Dr. Rudy Jiménez Montero
 role: Medicina
 banner: Medicina General
 code: "13583"
 image: /professionals/neomed-logo-2.jpg
 imagePosition: ""
-enfoque: "Adultos "
+enfoque: Adultos
 about: >
   Médico con más de 10 años de trayectoria profesional, especializado en
   Tricología y salud capilar. Cuenta con formación especializada en Tricología

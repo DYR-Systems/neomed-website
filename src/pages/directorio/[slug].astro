@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 import { getDirectorio } from '../../data/directorio';
 import type { Profesional } from '../../data/directorio';
+import { SITE_URL } from '../../data/site';
 
 export async function getStaticPaths() {
   const directorio = await getDirectorio();
@@ -29,22 +30,46 @@ const aboutParrafos = (prof.about ?? '')
   .map((p) => p.trim())
   .filter(Boolean);
 
+const esMedico = prof.role === 'Medicina' || prof.role === 'Psiquiatría';
+const especialidad = prof.banner || prof.role;
+const profileUrl = `${SITE_URL}/directorio/${prof.slug}`;
+
+const medicalSpecialty = prof.banner.toLowerCase().includes('endocrin')
+  ? 'Endocrine'
+  : prof.role === 'Psiquiatría'
+    ? 'Psychiatric'
+    : 'PrimaryCare';
+
 const personSchema = {
-  '@type': 'Physician',
+  '@type': esMedico ? 'Physician' : 'Person',
+  '@id': `${profileUrl}#profesional`,
+  url: profileUrl,
   name: nombre,
-  jobTitle: prof.role,
+  jobTitle: especialidad,
   description: prof.about || prof.banner,
   image: new URL(prof.image, Astro.site ?? Astro.url).href,
   knowsLanguage: prof.languages,
   knowsAbout: [...prof.specialties, ...prof.procedures],
-  medicalSpecialty: prof.role,
+  ...(esMedico ? { medicalSpecialty } : {}),
+  ...(prof.code
+    ? {
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Licencia profesional',
+          identifier: prof.code,
+        },
+      }
+    : {}),
   areaServed: { '@type': 'City', name: 'Heredia' },
-  worksFor: { '@id': `${new URL('/', Astro.site ?? Astro.url).href.replace(/\/$/, '')}/#clinica` },
+  worksFor: { '@id': `${SITE_URL}/#clinica` },
 };
 
+const bannerPart = prof.banner ? ` ${prof.banner}.` : '';
 const titulo = [
+  `${nombre} — ${especialidad} en Heredia | NeoMed`,
+  `${nombre} — ${especialidad} | NeoMed Heredia`,
   `${nombre} — ${prof.role} en Heredia | NeoMed`,
-  `${nombre} — ${prof.role} | NeoMed Heredia`,
+  `${nombre} — ${especialidad}`,
   `${nombre} — ${prof.role}`,
 ].find((t) => t.length <= 65) ?? `${nombre} — ${prof.role}`;
 ---
@@ -52,7 +77,7 @@ const titulo = [
 <Layout
   title={titulo}
   rawTitle={true}
-  description={`${nombre}, ${prof.role} en Heredia, Costa Rica. ${prof.banner}. Agenda tu cita en NeoMed Clínica Integral al 7049-4362.`}
+  description={`${nombre}, ${prof.role} en Heredia, Costa Rica.${bannerPart} Agenda tu cita en NeoMed Clínica Integral al 7049-4362.`}
   keywords={`${prof.role} Heredia, ${nombre}, ${prof.specialties.slice(0, 5).join(', ')}`}
   image={prof.image}
   breadcrumbs={[
@@ -61,6 +86,7 @@ const titulo = [
     { name: prof.name, href: `/directorio/${prof.slug}` },
   ]}
   schema={personSchema}
+  pageType="MedicalWebPage"
 >
   <Header />
 
@@ -80,18 +106,20 @@ const titulo = [
         <!-- Header -->
         <div class="flex flex-col md:flex-row items-center md:items-start gap-6 p-8 md:p-10">
           <!-- Photo -->
-          <div
-            class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden ring-4 ring-cyan-50 flex-shrink-0 cursor-pointer hover:ring-cyan-300 transition-all duration-300"
+          <button
+            type="button"
+            aria-label={`Ampliar foto de ${nombre}`}
+            class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden ring-4 ring-cyan-50 flex-shrink-0 cursor-pointer hover:ring-cyan-300 transition-all duration-300 p-0 border-0 bg-transparent"
             id="profile-photo-trigger"
           >
-            <img 
-              src={prof.image} 
+            <img
+              src={prof.image}
               alt={prof.name}
               decoding="async"
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
               style={prof.imagePosition ? `object-position: 50% ${prof.imagePosition};` : ''}
             />
-          </div>
+          </button>
 
           <!-- Basic Info -->
           <div class="flex-1 text-center md:text-left">
@@ -161,7 +189,7 @@ const titulo = [
             </div>
           )}
 
-          <div class="grid sm:grid-cols-2 gap-8">
+          <div class={prof.procedures.length > 0 ? 'grid sm:grid-cols-2 gap-8' : ''}>
             <!-- Specialties -->
             {prof.specialties.length > 0 && (
               <div>
@@ -171,7 +199,7 @@ const titulo = [
                   </svg>
                   Especialidades
                 </h2>
-                <ul class="space-y-2">
+                <ul class={prof.procedures.length > 0 ? 'space-y-2' : 'grid sm:grid-cols-2 gap-x-8 gap-y-2'}>
                   {prof.specialties.map((spec) => (
                     <li class="text-slate-600 flex items-center gap-2">
                       <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 flex-shrink-0"></span>
@@ -242,7 +270,7 @@ const titulo = [
                 Agendar Cita
               </a>
               <a 
-                href={`https://wa.me/50670494362?text=Hola, me gustaría agendar una cita con ${prof.name}`}
+                href={`https://wa.me/50670494362?text=${encodeURIComponent(`Hola, me gustaría agendar una cita con ${nombre}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-xl transition-colors shadow-sm hover:shadow-md w-full sm:w-auto"
@@ -260,8 +288,14 @@ const titulo = [
   </section>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <button id="lightbox-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-all z-10" aria-label="Cerrar">
+  <div
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label={`Foto de ${nombre}`}
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+  >
+    <button id="lightbox-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-all z-10" aria-label="Cerrar">
       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
       </svg>
@@ -295,12 +329,15 @@ const titulo = [
       modal?.classList.remove('hidden');
       modal?.classList.add('flex');
       document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
     });
 
     function closeLightbox() {
+      if (modal?.classList.contains('hidden')) return;
       modal?.classList.add('hidden');
       modal?.classList.remove('flex');
       document.body.style.overflow = '';
+      trigger?.focus();
     }
 
     closeBtn?.addEventListener('click', closeLightbox);

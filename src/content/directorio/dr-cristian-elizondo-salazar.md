@@ -5,7 +5,7 @@ banner: "Psiquiatría"
 code: "3858"
 image: /professionals/whatsapp-image-2026-08-18-at-2.40.20-pm.jpeg
 imagePosition: ""
-enfoque: "Adultos "
+enfoque: Adultos
 about: >
   Médico Especialista en Psiquiatría, dedicado a la evaluación integral,
   diagnóstico y tratamiento de la salud mental. Brinda una atención
