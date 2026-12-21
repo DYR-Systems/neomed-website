@@ -20,6 +20,7 @@
 /* Smooth scroll globally */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 /* Custom color theme - NeoMed Green */
@@ -95,20 +96,33 @@ html {
 .stagger-3 { animation-delay: 0.3s; }
 .stagger-4 { animation-delay: 0.4s; }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-}
-
 body {
   overflow-x: hidden;
   width: 100%;
   position: relative;
 }
 
-/* Better focus states */
+/* Better focus states (NeoMed green) */
 *:focus-visible {
-  outline: 2px solid #0ea5e9;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in,
+  .animate-fade-in-up,
+  .animate-float,
+  .animate-bounce {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

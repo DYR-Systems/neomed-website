@@ -199,8 +199,8 @@ const listSchema = {
         <svg class="w-16 h-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <p class="text-slate-500 text-lg" id="no-results-message">Selecciona una categoría para ver los exámenes disponibles</p>
-        <p class="text-slate-400 text-sm mt-1">Usa los botones arriba para filtrar por categoría</p>
+        <p class="text-slate-500 text-lg" id="no-results-message">Selecciona una categoría o escribe el nombre de un examen</p>
+        <p class="text-slate-400 text-sm mt-1">Usa el buscador o los botones de categoría arriba</p>
       </div>
 
       <!-- Empty state when no exams exist -->
@@ -302,8 +302,8 @@ const listSchema = {
       const search = normalize(searchInput?.value.trim() || '');
       let visible = 0;
 
-      // Only show cards if a category is selected
-      if (!activeCategory) {
+      // Only hide cards when neither a category nor a search term is active
+      if (!activeCategory && !search) {
         cards.forEach(card => {
           (card as HTMLElement).style.display = 'none';
         });
@@ -312,13 +312,13 @@ const listSchema = {
         noResults?.classList.remove('hidden');
         resultsHeader?.classList.add('hidden');
         if (noResultsMessage) {
-          noResultsMessage.textContent = 'Selecciona una categoría para ver los exámenes disponibles';
+          noResultsMessage.textContent = 'Selecciona una categoría o escribe el nombre de un examen';
         }
         clearBtn?.classList.add('hidden');
         return;
       }
 
-      // Show results header when category is selected
+      // Show results header when searching or filtering
       resultsHeader?.classList.remove('hidden');
 
       cards.forEach(card => {
@@ -326,8 +326,8 @@ const listSchema = {
         const name = normalize(el.dataset.name || '');
         const cardCat = el.dataset.category || '';
 
-        const matchesSearch = !search || name.includes(search);
-        const matchesCat = cardCat === activeCategory;
+        const matchesSearch = !search || name.includes(search) || normalize(cardCat).includes(search);
+        const matchesCat = !activeCategory || cardCat === activeCategory;
 
         if (matchesSearch && matchesCat) {
           el.style.display = '';
@@ -381,10 +381,24 @@ const listSchema = {
     // Live search
     searchInput?.addEventListener('input', doFilter);
 
+    // Enter key in search input
+    searchInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        doFilter();
+        const resultsSection = document.getElementById('lab-results-header');
+        if (resultsSection) {
+          const offset = 160;
+          const targetPosition = resultsSection.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      }
+    });
+
     // Search button
     buscarBtn?.addEventListener('click', () => {
       doFilter();
-      
+
       // Smooth scroll to results
       const resultsSection = document.getElementById('lab-results-header');
       if (resultsSection) {
@@ -394,19 +408,21 @@ const listSchema = {
       }
     });
 
-    // Category buttons
+    // Category buttons (click again to clear)
     categoriaBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const cat = (btn as HTMLElement).dataset.filter || '';
-        updateCategoryButtons(cat);
+        const nextCat = activeCategory === cat ? '' : cat;
+        updateCategoryButtons(nextCat);
         doFilter();
-        
-        // Smooth scroll to results
-        const resultsSection = document.getElementById('lab-results-header');
-        if (resultsSection) {
-          const offset = 120;
-          const targetPosition = resultsSection.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+
+        if (nextCat) {
+          const resultsSection = document.getElementById('lab-results-header');
+          if (resultsSection) {
+            const offset = 120;
+            const targetPosition = resultsSection.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          }
         }
       });
     });

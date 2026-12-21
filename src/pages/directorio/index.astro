@@ -355,7 +355,7 @@ const listSchema = {
     }
 
     // Perform search
-    function doSearch() {
+    function doSearch(shouldScroll = true) {
       // Select dropdown takes precedence over specialty button if set
       if (selectFilter?.value) {
         activeFilter = selectFilter.value;
@@ -409,23 +409,28 @@ const listSchema = {
       // Remember this as the last executed search
       lastSearchedState = { search: searchInput?.value.trim() || '', filter: activeFilter };
 
-      // Smooth scroll to results
-      const resultsSection = grid?.closest('section');
-      if (resultsSection) {
-        const offset = 120;
-        const targetPosition = resultsSection.getBoundingClientRect().top + window.pageYOffset - offset;
-        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      // Smooth scroll to results (skip during live typing)
+      if (shouldScroll) {
+        const resultsSection = grid?.closest('section');
+        if (resultsSection) {
+          const offset = 120;
+          const targetPosition = resultsSection.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
       }
     }
 
+    // Live search without scrolling
+    searchInput?.addEventListener('input', () => doSearch(false));
+
     // Button click
-    buscarBtn?.addEventListener('click', doSearch);
+    buscarBtn?.addEventListener('click', () => doSearch(true));
 
     // Enter key in search input
     searchInput?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        doSearch();
+        doSearch(true);
       }
     });
 
@@ -455,7 +460,7 @@ const listSchema = {
       });
     });
 
-    // Select dropdown — sync button highlight on change but don't auto-search
+    // Select dropdown — sync button highlight and filter live
     selectFilter?.addEventListener('change', () => {
       activeFilter = selectFilter.value;
       // Sync specialty button active state
@@ -468,6 +473,7 @@ const listSchema = {
         el.classList.toggle('scale-[1.02]', match);
         el.classList.toggle('border-slate-200', !match);
       });
+      doSearch(false);
     });
 
     // Check URL params for auto-search
