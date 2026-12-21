@@ -20,6 +20,7 @@ export interface Profesional {
 
 /** Miniatura webp generada por scripts/optimize-images.mjs a partir de la imagen original. */
 export function thumbOf(image: string): string {
+  if (/-thumb\.webp$/i.test(image)) return image;
   return image.replace(/\.(jpe?g|png|webp)$/i, '-thumb.webp');
 }
 

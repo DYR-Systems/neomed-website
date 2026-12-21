@@ -2,7 +2,7 @@
 name: Dra. Natalia Carvajal
 role: Terapia Física
 code: "2469"
-image: /professionals/neomed-logo-2-thumb.webp
+image: /professionals/neomed-logo-2.jpg
 imagePosition: ""
 enfoque: ""
 about: >-
