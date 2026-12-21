@@ -1,6 +1,7 @@
 ---
 name: Dra. Tamara Guerrero Carrillo
 role: Enfermería
+banner: Enfermería
 code: "23948"
 image: /professionals/tamara_guerrero.webp
 imagePosition: 30%
@@ -25,5 +26,5 @@ specialties:
   - Enfermería clínica
 languages:
   - Español
-  - inglés
+  - Inglés
 ---

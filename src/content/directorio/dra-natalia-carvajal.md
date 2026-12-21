@@ -1,6 +1,7 @@
 ---
 name: Dra. Natalia Carvajal
 role: Terapia Física
+banner: Fisioterapeuta
 code: "2469"
 image: /professionals/neomed-logo-2.jpg
 imagePosition: ""

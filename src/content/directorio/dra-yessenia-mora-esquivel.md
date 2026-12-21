@@ -26,12 +26,12 @@ specialties:
   - Psicología Deportiva
   - Acompañamiento terapéutico
   - Apoyo emocional para el adulto mayor
-  - "Tratamiento y Rehabilitación en Adicciones "
+  - Tratamiento y Rehabilitación en Adicciones
 procedures:
   - Terapia Grupal
   - Terapia de Pareja
   - Terapia de Familia
-  - "Consulta Psicológica "
+  - Consulta Psicológica
   - Intervención en crisis
   - Acompañamiento Terapéutico
   - Atención psicológica para empresas

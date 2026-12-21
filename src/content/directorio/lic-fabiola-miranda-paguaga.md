@@ -5,7 +5,7 @@ banner: Nutrición
 code: 3695-25
 image: /professionals/fabiola-miranda-paguaga.jpeg
 imagePosition: ""
-enfoque: "Adultos "
+enfoque: Adultos
 about: >
   Nutricionista especializada en celiaquía, alergias e intolerancias
   alimentarias, así como en el abordaje nutricional del síndrome de intestino

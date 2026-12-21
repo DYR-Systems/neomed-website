@@ -5,7 +5,7 @@ banner: Psico-oncología
 code: "13553"
 image: /professionals/lic.-andrea-chavarri-a-houed.jpeg
 imagePosition: ""
-enfoque: "Adultos "
+enfoque: Adultos
 about: >-
   Acompaño a personas que enfrentan diagnósticos médicos complejos, tratamientos
   prolongados o situaciones de enfermedad avanzada, así como a sus familiares y
@@ -20,7 +20,7 @@ about: >-
   Entiendo que cada proceso es único. Por ello, ofrezco una atención personalizada que busca fortalecer los recursos internos de cada persona y su entorno, favoreciendo una vivencia más consciente, acompañada y digna en cada etapa del camino.
 specialties:
   - Psico-oncología
-  - "Manejo de ansiedad "
+  - Manejo de ansiedad
   - Intervención en duelo
   - Depresión en contexto médico
 procedures:

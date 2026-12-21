@@ -42,6 +42,7 @@ const personSchema = {
   worksFor: { '@id': `${new URL('/', Astro.site ?? Astro.url).href.replace(/\/$/, '')}/#clinica` },
 };
 
+const bannerPart = prof.banner ? ` ${prof.banner}.` : '';
 const titulo = [
   `${nombre} — ${prof.role} en Heredia | NeoMed`,
   `${nombre} — ${prof.role} | NeoMed Heredia`,
@@ -52,7 +53,7 @@ const titulo = [
 <Layout
   title={titulo}
   rawTitle={true}
-  description={`${nombre}, ${prof.role} en Heredia, Costa Rica. ${prof.banner}. Agenda tu cita en NeoMed Clínica Integral al 7049-4362.`}
+  description={`${nombre}, ${prof.role} en Heredia, Costa Rica.${bannerPart} Agenda tu cita en NeoMed Clínica Integral al 7049-4362.`}
   keywords={`${prof.role} Heredia, ${nombre}, ${prof.specialties.slice(0, 5).join(', ')}`}
   image={prof.image}
   breadcrumbs={[
@@ -242,7 +243,7 @@ const titulo = [
                 Agendar Cita
               </a>
               <a 
-                href={`https://wa.me/50670494362?text=Hola, me gustaría agendar una cita con ${prof.name}`}
+                href={`https://wa.me/50670494362?text=${encodeURIComponent(`Hola, me gustaría agendar una cita con ${nombre}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-xl transition-colors shadow-sm hover:shadow-md w-full sm:w-auto"

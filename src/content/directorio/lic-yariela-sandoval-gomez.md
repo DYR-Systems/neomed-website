@@ -5,7 +5,7 @@ banner: Psicología Clínica
 code: "13299"
 image: /professionals/whatsapp-image-2026-03-04-at-4.49.54-pm.jpeg
 imagePosition: ""
-enfoque: "Adolescentes, adultos jóvenes y adulto "
+enfoque: Adolescentes, adultos jóvenes y adultos
 about: >-
   Licenciada en Psicología con un enfoque Cognitivo-conductual, basado en
   evidencia científica y en un acompañamiento empático.
@@ -20,7 +20,7 @@ specialties:
   - Dependencia emocional
   - Conductas autolesivas
   - Procrastinación y hábitos
-  - "Relaciones disfuncionales "
+  - Relaciones disfuncionales
   - Trastornos de personalidad
   - Estrés y sobre carga emocional
   - Trastorno Obsesivo Compulsivo

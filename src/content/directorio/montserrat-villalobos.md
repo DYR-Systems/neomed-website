@@ -19,7 +19,7 @@ procedures:
   - Terapia de pareja
   - Entrevista clínica
   - Psicoterapia individual
-  - "Evaluación psicológica "
+  - Evaluación psicológica
   - Elaboración de informes psicológicos
   - Psicoeducación y desarrollo de herramientas emocionales
 locationDetail: Heredia, Costa Rica

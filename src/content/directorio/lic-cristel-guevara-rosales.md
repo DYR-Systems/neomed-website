@@ -5,7 +5,7 @@ banner: Terapia del Lenguaje
 code: ""
 image: /professionals/whatsapp-image-2026-03-04-at-4.41.53-pm.jpeg
 imagePosition: 10%
-enfoque: "Infantil "
+enfoque: Infantil
 about: >-
   Soy Terapeuta del Lenguaje, apasionada por acompañar a niños, niñas y sus
   familias en el desarrollo de sus habilidades comunicativas. Mi trabajo se

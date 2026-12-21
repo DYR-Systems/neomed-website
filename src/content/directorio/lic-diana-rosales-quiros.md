@@ -31,7 +31,7 @@ procedures:
   - Historia clínica nutricional
   - Evaluación nutricional integral
   - Análisis de hábitos alimentarios
-  - "Consulta nutricional presencial y virtual "
+  - Consulta nutricional presencial y virtual
   - Diseño de planes de alimentación personalizados
 languages:
   - Español
